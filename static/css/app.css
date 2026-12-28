@@ -55,7 +55,7 @@ h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.8px; }
 .weather-condition { margin: 14px 0 4px; font-size: 20px; font-weight: 650; }
 .weather-range { color: var(--muted); }
 
-.todo-form { display: flex; gap: 10px; margin-bottom: 18px; }
+.todo-form, .grocery-form { display: flex; gap: 10px; margin-bottom: 12px; }
 .todo-form input, .settings-card input[type="text"], .settings-card input:not([type]) { flex: 1; }
 input { min-height: 50px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--text); padding: 0 15px; font: inherit; }
 .icon-button { width: 50px; height: 50px; border: 0; border-radius: 14px; font-size: 28px; }
@@ -108,3 +108,16 @@ input { min-height: 50px; border: 1px solid var(--border); border-radius: 14px; 
 @media (min-width: 700px) {
   .bottom-nav { width: 680px; left: 50%; transform: translateX(-50%); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
 }
+
+.list-switch { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 16px; padding: 4px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); }
+.list-switch-button { min-height: 44px; border: 0; border-radius: 10px; background: transparent; color: var(--muted); font: inherit; font-weight: 700; }
+.list-switch-button.active { background: var(--accent); color: white; }
+.list-view[hidden] { display: none; }
+.grocery-form input:first-of-type { flex: 2; }
+.grocery-form input:nth-of-type(2) { flex: 1; max-width: 120px; }
+.item-quantity { color: var(--muted); }
+.clear-button { min-height: 38px; margin: 0 0 10px auto; display: block; border: 0; background: transparent; color: var(--muted); font: inherit; }
+.home-list-counts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+.home-list-counts div { min-height: 92px; display: grid; place-items: center; align-content: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
+.home-list-counts strong { font-size: 28px; }
+.home-list-counts span { color: var(--muted); }

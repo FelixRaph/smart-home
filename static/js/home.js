@@ -12,18 +12,26 @@ async function refreshHome() {
   setInterval(updateTime, 30000);
 
   try {
-    const [weatherResponse, settingsResponse] = await Promise.all([
+    const [weatherResponse, settingsResponse, todosResponse, groceriesResponse] = await Promise.all([
       fetch('/api/weather'),
       fetch('/api/settings'),
+      fetch('/api/todos'),
+      fetch('/api/groceries'),
     ]);
-    if (!weatherResponse.ok || !settingsResponse.ok) throw new Error('Could not load home data');
+    if (!weatherResponse.ok || !settingsResponse.ok || !todosResponse.ok || !groceriesResponse.ok) {
+      throw new Error('Could not load home data');
+    }
     const weather = await weatherResponse.json();
     const settings = await settingsResponse.json();
+    const todos = await todosResponse.json();
+    const groceries = await groceriesResponse.json();
     const greeting = document.querySelector('#greeting');
     const hour = new Date().getHours();
     const part = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
     greeting.textContent = settings.name ? `${part}, ${settings.name}` : part;
 
+    const openTodos = todos.todos.filter((todo) => !todo.completed).length;
+    const openGroceries = groceries.groceries.filter((grocery) => !grocery.completed).length;
     document.querySelector('#weather-card').innerHTML = `
       <article class="weather-card">
         <div class="weather-top">
@@ -32,6 +40,10 @@ async function refreshHome() {
         </div>
         <p class="weather-condition">${weather.condition}</p>
         <div class="weather-range">High ${weather.high}° · Low ${weather.low}°</div>
+      </article>
+      <article class="home-list-counts">
+        <div><strong>${openTodos}</strong><span>Open to-dos</span></div>
+        <div><strong>${openGroceries}</strong><span>Groceries left</span></div>
       </article>`;
   } catch (error) {
     document.querySelector('#weather-card').innerHTML = '<article class="weather-card"><p>Weather unavailable</p></article>';
