@@ -102,17 +102,52 @@ def fetch_weather(city):
             "latitude": city["latitude"],
             "longitude": city["longitude"],
             "current": "temperature_2m,weather_code",
+            "hourly": "temperature_2m,weather_code,precipitation_probability",
             "daily": "temperature_2m_max,temperature_2m_min,precipitation_probability_max",
             "timezone": city.get("timezone") or "auto",
             "forecast_days": 1,
+            "forecast_hours": 24,
         }
     )
     data = _http_json("https://api.open-meteo.com/v1/forecast?" + params)
     current = data.get("current", {})
+    hourly = data.get("hourly", {})
     daily = data.get("daily", {})
     temperatures = daily.get("temperature_2m_max") or []
     lows = daily.get("temperature_2m_min") or []
     rain = daily.get("precipitation_probability_max") or []
+
+    hourly_times = hourly.get("time") or []
+    hourly_temperatures = hourly.get("temperature_2m") or []
+    hourly_codes = hourly.get("weather_code") or []
+    hourly_rain = hourly.get("precipitation_probability") or []
+    current_time = current.get("time")
+
+    start_index = 0
+    if current_time:
+        for index, time in enumerate(hourly_times):
+            if time >= current_time:
+                start_index = index
+                break
+
+    hourly_forecast = []
+    for index in range(start_index, min(start_index + 12, len(hourly_times))):
+        hourly_forecast.append(
+            {
+                "time": hourly_times[index],
+                "temperature": round(hourly_temperatures[index])
+                if index < len(hourly_temperatures)
+                and hourly_temperatures[index] is not None
+                else None,
+                "condition": weather_condition(hourly_codes[index])
+                if index < len(hourly_codes) and hourly_codes[index] is not None
+                else "Unknown",
+                "rain_chance": round(hourly_rain[index])
+                if index < len(hourly_rain) and hourly_rain[index] is not None
+                else None,
+            }
+        )
+
     return {
         "location": city["name"],
         "temperature": round(current["temperature_2m"]),
@@ -120,6 +155,7 @@ def fetch_weather(city):
         "high": round(temperatures[0]) if temperatures else None,
         "low": round(lows[0]) if lows else None,
         "rain_chance": round(rain[0]) if rain else None,
+        "hourly": hourly_forecast,
         "fetched_at": datetime.now(UTC).isoformat(),
         "stale": False,
         "timezone": city.get("timezone") or data.get("timezone"),

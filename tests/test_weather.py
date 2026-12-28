@@ -108,3 +108,39 @@ def test_weather_cache_is_marked_stale(client, tmp_path, monkeypatch):
     assert reading["stale"] is True
     assert reading["temperature"] == 18
     assert reading["location"] == "Amsterdam"
+
+
+def test_fetch_weather_includes_next_twelve_hourly_readings(monkeypatch):
+    from modules import weather
+
+    times = [f"2026-12-29T{hour:02d}:00" for hour in range(24)]
+    monkeypatch.setattr(
+        weather,
+        "_http_json",
+        lambda url: {
+            "timezone": "Europe/Amsterdam",
+            "current": {
+                "time": "2026-12-29T10:15",
+                "temperature_2m": 7.2,
+                "weather_code": 2,
+            },
+            "hourly": {
+                "time": times,
+                "temperature_2m": [float(value) for value in range(24)],
+                "weather_code": [2] * 24,
+                "precipitation_probability": [10 + value for value in range(24)],
+            },
+            "daily": {
+                "temperature_2m_max": [9.0],
+                "temperature_2m_min": [3.0],
+                "precipitation_probability_max": [25],
+            },
+        },
+    )
+
+    reading = weather.fetch_weather(weather.DEFAULT_CITY)
+
+    assert len(reading["hourly"]) == 12
+    assert reading["hourly"][0]["time"] == "2026-12-29T11:00"
+    assert reading["hourly"][0]["temperature"] == 11
+    assert reading["hourly"][0]["condition"] == "Partly cloudy"

@@ -133,3 +133,13 @@ input { min-height: 50px; border: 1px solid var(--border); border-radius: 14px; 
 .city-result { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); text-align: left; padding: 8px 12px; font: inherit; }
 .city-result.selected { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
 .selected-city { margin: 0; color: var(--muted); }
+
+.hourly-weather { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.hourly-weather-title { margin-bottom: 10px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.hourly-weather-list { display: grid; grid-auto-flow: column; grid-auto-columns: 78px; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.hourly-forecast-item { min-height: 112px; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 9px 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+.hourly-forecast-item .hour { color: var(--muted); font-size: 12px; font-weight: 700; }
+.hourly-temperature { font-size: 21px; font-weight: 750; }
+.hourly-icon { font-size: 23px; line-height: 1.1; }
+.hourly-rain-chance { color: var(--muted); font-size: 12px; }
+.hourly-condition { max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11px; }
