@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Smart Home weather every 10 minutes
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=10min
+Persistent=true
+Unit=smart-home-weather.service
+
+[Install]
+WantedBy=timers.target

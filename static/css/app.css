@@ -54,6 +54,8 @@ h1 { margin: 0; font-size: 34px; line-height: 1.1; letter-spacing: -.8px; }
 .weather-icon { font-size: 48px; }
 .weather-condition { margin: 14px 0 4px; font-size: 20px; font-weight: 650; }
 .weather-range { color: var(--muted); }
+.weather-rain { color: var(--muted); margin-top: 4px; }
+.weather-reading-time { color: var(--muted); margin: 12px 0 0; font-size: 13px; }
 
 .todo-form, .grocery-form { display: flex; gap: 10px; margin-bottom: 12px; }
 .todo-form input, .settings-card input[type="text"], .settings-card input:not([type]) { flex: 1; }
@@ -121,3 +123,23 @@ input { min-height: 50px; border: 1px solid var(--border); border-radius: 14px; 
 .home-list-counts div { min-height: 92px; display: grid; place-items: center; align-content: center; gap: 4px; background: var(--surface); border: 1px solid var(--border); border-radius: 20px; }
 .home-list-counts strong { font-size: 28px; }
 .home-list-counts span { color: var(--muted); }
+
+.weather-city-field { display: grid; gap: 10px; }
+.city-search-row { display: flex; gap: 8px; }
+.city-search-row input { flex: 1; min-width: 0; }
+.search-button { min-width: 82px; border: 0; border-radius: 12px; background: var(--accent); color: white; font: inherit; font-weight: 700; }
+.search-button:disabled { opacity: .6; }
+.city-results { display: grid; gap: 6px; }
+.city-result { min-height: 44px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); color: var(--text); text-align: left; padding: 8px 12px; font: inherit; }
+.city-result.selected { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.selected-city { margin: 0; color: var(--muted); }
+
+.hourly-weather { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--border); }
+.hourly-weather-title { margin-bottom: 10px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.hourly-weather-list { display: grid; grid-auto-flow: column; grid-auto-columns: 78px; gap: 8px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+.hourly-forecast-item { min-height: 112px; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 9px 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); }
+.hourly-forecast-item .hour { color: var(--muted); font-size: 12px; font-weight: 700; }
+.hourly-temperature { font-size: 21px; font-weight: 750; }
+.hourly-icon { font-size: 23px; line-height: 1.1; }
+.hourly-rain-chance { color: var(--muted); font-size: 12px; }
+.hourly-condition { max-width: 66px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--muted); font-size: 11px; }

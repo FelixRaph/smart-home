@@ -4,7 +4,7 @@ A simple iPhone-friendly smart home dashboard built with Flask and plain HTML, C
 
 ## Features
 
-- Home greeting, live date and clock, and sample weather
+- Home greeting, live date and clock, real Open-Meteo weather
 - Saved to-do list
 - Placeholder music player
 - Light, dark and system theme settings
@@ -63,6 +63,19 @@ git pull
 sudo systemctl restart smart-home
 ```
 
+## Weather refresh timer
+
+On the Raspberry Pi, install the 10-minute weather refresh timer:
+
+```bash
+sudo cp deploy/smart-home-weather.service deploy/smart-home-weather.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now smart-home-weather.timer
+sudo systemctl status smart-home-weather.timer
+```
+
+The timer fetches Open-Meteo weather every 10 minutes and stores the latest reading in `data/weather.json`. Changing the city in Settings fetches it immediately. If fetching fails, the Home tab displays the last cached reading with its update time.
+
 ## Add to an iPhone Home Screen
 
 1. Connect the iPhone to the same Wi-Fi network as the Raspberry Pi.
@@ -74,7 +87,7 @@ Remote access through Tailscale can be configured later without opening router p
 
 ## Data
 
-To-dos and settings are stored in `data/todos.json` and `data/settings.json`. These files are ignored by Git. Rebooting the Pi preserves them while the app and data directory remain on disk.
+To-dos and settings are stored in `data/todos.json` and `data/settings.json`; weather is cached in `data/weather.json`. These files are ignored by Git. Rebooting the Pi preserves them while the app and data directory remain on disk.
 
 ## Tests
 
