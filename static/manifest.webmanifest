@@ -1,0 +1,11 @@
+{
+  "name": "Smart Home",
+  "short_name": "Smart Home",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f4f7",
+  "theme_color": "#3478f6",
+  "icons": [
+    {"src": "/static/icons/apple-touch-icon.svg", "sizes": "180x180", "type": "image/svg+xml"}
+  ]
+}
