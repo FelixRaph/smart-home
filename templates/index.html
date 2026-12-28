@@ -27,12 +27,30 @@
 
     <section class="tab-panel" id="lists-panel" data-tab="lists" aria-labelledby="lists-tab" hidden>
       <header class="page-header"><h1>Lists</h1></header>
-      <form id="todo-form" class="todo-form">
-        <label class="sr-only" for="todo-input">New to-do</label>
-        <input id="todo-input" name="text" maxlength="200" placeholder="Add a to-do" autocomplete="off" required>
-        <button class="icon-button add-button" type="submit" aria-label="Add to-do">+</button>
-      </form>
-      <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+      <div class="list-switch" role="tablist" aria-label="Choose a list">
+        <button type="button" role="tab" class="list-switch-button active" data-list="todos" aria-selected="true">To-dos</button>
+        <button type="button" role="tab" class="list-switch-button" data-list="groceries" aria-selected="false">Groceries</button>
+      </div>
+
+      <div id="todo-view" class="list-view">
+        <form id="todo-form" class="todo-form">
+          <label class="sr-only" for="todo-input">New to-do</label>
+          <input id="todo-input" name="text" maxlength="200" placeholder="Add a to-do" autocomplete="off" required>
+          <button class="icon-button add-button" type="submit" aria-label="Add to-do">+</button>
+        </form>
+        <ul class="todo-list" id="todo-list" aria-live="polite"></ul>
+      </div>
+
+      <div id="grocery-view" class="list-view" hidden>
+        <form id="grocery-form" class="grocery-form">
+          <label class="sr-only" for="grocery-input">Grocery name</label>
+          <input id="grocery-input" name="name" maxlength="100" placeholder="Add a grocery" autocomplete="off" required>
+          <label class="sr-only" for="quantity-input">Quantity</label>
+          <input id="quantity-input" name="quantity" maxlength="50" placeholder="Quantity" autocomplete="off">
+          <button class="icon-button add-button" type="submit" aria-label="Add grocery">+</button>
+        </form>
+        <ul class="todo-list" id="grocery-list" aria-live="polite"></ul>
+      </div>
     </section>
 
     <section class="tab-panel" id="music-panel" data-tab="music" aria-labelledby="music-tab" hidden>

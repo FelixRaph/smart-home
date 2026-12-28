@@ -43,3 +43,38 @@ def test_complete_and_delete_todo(client):
 def test_todo_not_found(client):
     assert client.patch("/api/todos/999", json={"completed": True}).status_code == 404
     assert client.delete("/api/todos/999").status_code == 404
+
+
+def test_existing_todo_json_is_preserved(client):
+    from modules.storage import write_json
+
+    existing = {"todos": [
+        {"id": 1, "text": "Clean up room", "completed": False},
+        {"id": 2, "text": "Shave", "completed": False},
+    ]}
+    write_json("todos.json", existing)
+
+    response = client.get("/api/todos")
+    assert response.status_code == 200
+    assert response.get_json() == existing
+
+
+def test_grocery_crud(client):
+    created = client.post("/api/groceries", json={"name": "Milk", "quantity": "2 cartons"})
+    assert created.status_code == 201
+    grocery = created.get_json()
+    assert grocery["name"] == "Milk"
+    assert grocery["quantity"] == "2 cartons"
+
+    patched = client.patch(f"/api/groceries/{grocery['id']}", json={"completed": True})
+    assert patched.status_code == 200
+    assert patched.get_json()["completed"] is True
+
+    deleted = client.delete(f"/api/groceries/{grocery['id']}")
+    assert deleted.status_code == 204
+    assert client.get("/api/groceries").get_json()["groceries"] == []
+
+
+def test_grocery_validation(client):
+    assert client.post("/api/groceries", json={"name": "   "}).status_code == 400
+    assert client.post("/api/groceries", json={"name": "Rice", "quantity": "x" * 51}).status_code == 400

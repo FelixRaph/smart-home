@@ -3,6 +3,7 @@ from flask import Flask, render_template
 from modules.todos import todos_bp
 from modules.settings import settings_bp
 from modules.weather import weather_bp
+from modules.groceries import groceries_bp
 
 
 def create_app(test_config=None):
@@ -19,6 +20,7 @@ def create_app(test_config=None):
     app.register_blueprint(weather_bp)
     app.register_blueprint(todos_bp)
     app.register_blueprint(settings_bp)
+    app.register_blueprint(groceries_bp)
 
     @app.get("/")
     def index():
