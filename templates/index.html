@@ -80,6 +80,16 @@
             <label><input type="radio" name="theme" value="system"><span>System</span></label>
           </div>
         </fieldset>
+        <fieldset class="weather-city-field">
+          <legend>Weather city</legend>
+          <label class="sr-only" for="city-search-input">Search for a city</label>
+          <div class="city-search-row">
+            <input id="city-search-input" type="text" maxlength="100" placeholder="Search city" autocomplete="off">
+            <button id="city-search-button" class="search-button" type="button">Search</button>
+          </div>
+          <div id="city-results" class="city-results" role="listbox" aria-label="City results"></div>
+          <p id="selected-city" class="selected-city"></p>
+        </fieldset>
         <button class="save-button" type="submit">Save settings</button>
         <p id="settings-status" role="status"></p>
       </form>

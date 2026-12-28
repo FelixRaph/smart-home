@@ -1,0 +1,9 @@
+[Unit]
+Description=Refresh Smart Home weather cache
+
+[Service]
+Type=oneshot
+User=pi
+WorkingDirectory=/home/pi/smart-home
+EnvironmentFile=/home/pi/smart-home/.env
+ExecStart=/home/pi/smart-home/.venv/bin/python -m modules.weather_fetch

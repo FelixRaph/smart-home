@@ -32,19 +32,37 @@ async function refreshHome() {
 
     const openTodos = todos.todos.filter((todo) => !todo.completed).length;
     const openGroceries = groceries.groceries.filter((grocery) => !grocery.completed).length;
+    const temperature = weather.temperature === null ? '—' : `${weather.temperature}°`;
+    const high = weather.high === null ? '—' : `${weather.high}°`;
+    const low = weather.low === null ? '—' : `${weather.low}°`;
+    const rain = weather.rain_chance === null ? '—' : `${weather.rain_chance}%`;
+    let readingLine = '';
+    if (weather.fetched_at) {
+      const fetched = new Date(weather.fetched_at);
+      if (!Number.isNaN(fetched.getTime())) {
+        readingLine = `<p class="weather-reading-time">${weather.stale ? 'Last reading' : 'Updated'} ${fetched.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</p>`;
+      }
+    }
     document.querySelector('#weather-card').innerHTML = `
       <article class="weather-card">
         <div class="weather-top">
-          <div><p class="weather-location">${weather.location}</p><div class="temperature">${weather.temperature}°</div></div>
+          <div><p class="weather-location"></p><div class="temperature"></div></div>
           <div class="weather-icon" aria-hidden="true">☁️</div>
         </div>
-        <p class="weather-condition">${weather.condition}</p>
-        <div class="weather-range">High ${weather.high}° · Low ${weather.low}°</div>
+        <p class="weather-condition"></p>
+        <div class="weather-range"></div>
+        <div class="weather-rain"></div>
+        ${readingLine}
       </article>
       <article class="home-list-counts">
         <div><strong>${openTodos}</strong><span>Open to-dos</span></div>
         <div><strong>${openGroceries}</strong><span>Groceries left</span></div>
       </article>`;
+    document.querySelector('.weather-location').textContent = weather.location || 'Weather unavailable';
+    document.querySelector('.temperature').textContent = temperature;
+    document.querySelector('.weather-condition').textContent = weather.condition || 'Weather unavailable';
+    document.querySelector('.weather-range').textContent = `High ${high} · Low ${low}`;
+    document.querySelector('.weather-rain').textContent = `Rain chance ${rain}`;
   } catch (error) {
     document.querySelector('#weather-card').innerHTML = '<article class="weather-card"><p>Weather unavailable</p></article>';
   }
